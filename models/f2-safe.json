@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "model_id": "teacher30-f2-safe",
+  "display_name": "Teacher30/F2 selected safe Actor",
+  "selection": {
+    "training_step": 2317548,
+    "training_repository": "https://github.com/yb-alpha/Raptor-based-development",
+    "paired_training_archive_commit": "f384858b6a3870f772638a19c426a7eac2152fe0",
+    "paired_training_archive_url": "https://github.com/yb-alpha/Raptor-based-development/commit/f384858b6a3870f772638a19c426a7eac2152fe0",
+    "history_completeness": "PARTIAL",
+    "note": "F2 selected the original safe Actor, not a later force-finetuning endpoint."
+  },
+  "source": {
+    "format": "stable-baselines3-zip",
+    "archive_sha256": "239ebd00a31ea67865ec47167cb6d208efa431351b0fdcd8026adb168be5c19f",
+    "policy_member": "policy.pth",
+    "policy_member_location": "archive-root",
+    "policy_pth_sha256": "56efd92de1473af9fbc6c8b390a5c4837c8ea396aa04368a1481d3d47f8f1f53",
+    "policy_pth_size_bytes": 1238198,
+    "archive_environment": {
+      "python": "3.10.12",
+      "stable_baselines3": "2.7.0",
+      "pytorch": "2.5.1+cu121",
+      "numpy": "2.2.6",
+      "cloudpickle": "3.1.2",
+      "gymnasium": "1.2.3"
+    }
+  },
+  "actor": {
+    "canonical_sha256": "5632880d34a0dbf19f648a7e094f53b9c1c422773be478f5f2b457b8e0117533",
+    "canonicalization": "tensor-name UTF-8 followed by contiguous little-endian float32 bytes, in tensor_spec order",
+    "dtype": "float32",
+    "architecture": [30, 64, 64, 4],
+    "activations": ["relu", "relu", "tanh"],
+    "parameter_count": 6404,
+    "tensor_spec": [
+      {"name": "actor.latent_pi.0.weight", "shape": [64, 30]},
+      {"name": "actor.latent_pi.0.bias", "shape": [64]},
+      {"name": "actor.latent_pi.2.weight", "shape": [64, 64]},
+      {"name": "actor.latent_pi.2.bias", "shape": [64]},
+      {"name": "actor.mu.weight", "shape": [4, 64]},
+      {"name": "actor.mu.bias", "shape": [4]}
+    ]
+  },
+  "deployment_contract": {
+    "observation_version": "teacher30-v1",
+    "observation_order": [
+      "position_error_heading[3]",
+      "R_heading_body_row_major[9]",
+      "velocity_error_heading[3]",
+      "body_rate_flu[3]",
+      "previous_actor_action[4]",
+      "estimated_rotor_state[4]",
+      "effective_reference_forward_left_up_ccw_yaw[4]"
+    ],
+    "action_order": ["front_right", "back_right", "back_left", "front_left"],
+    "vehicle_adapter": "teacher30-f2-to-stock-gz-x500-near-hover-v1",
+    "rotor_observation": "first-order-observer-tau-0.167952-s"
+  },
+  "golden_vector": {
+    "name": "nominal-hover",
+    "input": [
+      0.0, 0.0, 0.0,
+      1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0,
+      0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0,
+      -0.0142788038, -0.0142788038, -0.0142788038, -0.0142788038,
+      -0.0142788038, -0.0142788038, -0.0142788038, -0.0142788038,
+      0.0, 0.0, 0.0, 0.0
+    ],
+    "output": [-0.00816422421, 0.162136257, -0.0499636196, 0.252575725],
+    "absolute_tolerance": 0.00001
+  },
+  "verification": {
+    "status": "VERIFIED_SITL_GAZEBO",
+    "official_px4_base": "fd132028513748238be1762e57893bbca9fcf179",
+    "flight_tested_source_commit": "e334fd9a73ed1e384bf0dc78738a68cdb822a018",
+    "release_source_commit": "c082128344a949db31d2127dbdd2ac23af3e7906",
+    "release_target_tree": "7b8ff06e2c8d590eb4baf49061ee57ceb36ce891",
+    "release_tree_build": "PASS",
+    "parity_vectors": 10000,
+    "parity_max_abs_error": 0.00000840425491,
+    "parity_limit": 0.00001,
+    "evidence": "evidence/SMOKE_EVIDENCE.md",
+    "not_validated": [
+      "roll-flight-acceptance",
+      "collective-flight-acceptance",
+      "yaw-flight-acceptance",
+      "real-post-dynamics-rotor-feedback",
+      "custom-training-vehicle-SDF",
+      "full-fault-injection",
+      "HITL",
+      "real-hardware",
+      "Sim2Real"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+# The integration kit never stores checkpoints or generated Actor weights.
+/local_models/
+*.zip
+policy.pth
+teacher30_actor_weights.hpp
+
+# Local test artifacts.
+/.test-worktrees/
+*.log

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "release": {
+    "name": "PX4 Teacher30/F2 Integration Kit",
+    "version": "0.1.0",
+    "repository": "https://github.com/llliii666/PX4-Teacher30-Integration-Kit",
+    "distribution": "single verified Git patch",
+    "model_free": true
+  },
+  "upstream": {
+    "repository": "https://github.com/PX4/PX4-Autopilot.git",
+    "tag": "v1.18.0-beta1",
+    "annotated_tag_object": "d90ac5b79200c44895c03ee7c284b20b80ecf75d",
+    "commit": "fd132028513748238be1762e57893bbca9fcf179",
+    "tree": "18e0865192f90c8e7048db60514a60386ad811fe",
+    "gazebo_models_gitlink": "bb0b9cf974acf4f1bcb5f5fcf80b88841562dea9"
+  },
+  "integration": {
+    "validated_source_branch": "release/teacher30-f2-upstream-v1.18.0-beta1",
+    "validated_source_head": "c082128344a949db31d2127dbdd2ac23af3e7906",
+    "source_refs_published_in_kit": false,
+    "source_history_note": "These local source commits are provenance only; recipients install the identical tracked tree through the verified patch.",
+    "target_tree": "7b8ff06e2c8d590eb4baf49061ee57ceb36ce891",
+    "source_commits": [
+      "22801c32b3cd0f06517408b55d185bf911f0f5c0",
+      "6cf336dffbacb892b7caa94d4fc69688f75db6ea",
+      "e334fd9a73ed1e384bf0dc78738a68cdb822a018",
+      "c082128344a949db31d2127dbdd2ac23af3e7906"
+    ],
+    "changed_file_count": 26,
+    "insertions": 4480,
+    "deletions": 694,
+    "changed_files": [
+      ".gitignore",
+      "README.md",
+      "README.zh-CN.md",
+      "Tools/teacher30/README.md",
+      "Tools/teacher30/README.zh-CN.md",
+      "Tools/teacher30/SMOKE_EVIDENCE.md",
+      "Tools/teacher30/export_f2_actor.py",
+      "Tools/teacher30/models/f2-safe.json",
+      "Tools/teacher30/send_pitch_pulse.py",
+      "Tools/teacher30/teacher30_actor_host.cpp",
+      "Tools/teacher30/teacher30_reference_host.cpp",
+      "Tools/teacher30/test_f2_actor_parity.py",
+      "docs/en/neural_networks/index.md",
+      "docs/en/neural_networks/mc_neural_network_control.md",
+      "docs/zh/neural_networks/index.md",
+      "docs/zh/neural_networks/mc_neural_network_control.md",
+      "msg/NeuralControl.msg",
+      "src/modules/mc_nn_control/CMakeLists.txt",
+      "src/modules/mc_nn_control/mc_nn_control.cpp",
+      "src/modules/mc_nn_control/mc_nn_control.hpp",
+      "src/modules/mc_nn_control/mc_nn_control_params.yaml",
+      "src/modules/mc_nn_control/teacher30_actor.hpp",
+      "src/modules/mc_nn_control/teacher30_reference.hpp",
+      "src/modules/mc_nn_control/teacher30_x500_adapter.cpp",
+      "src/modules/mc_nn_control/teacher30_x500_adapter.hpp",
+      "src/modules/mc_nn_control/teacher30_x500_adapter_test.cpp"
+    ]
+  },
+  "patch": {
+    "path": "patches/teacher30-f2-v0.1.0.patch",
+    "format": "git diff --binary --full-index",
+    "size_bytes": 219645,
+    "sha256": "920f2973f478f897c298fbc2d440d529bfd901b1c86acbec7c019131f56accef"
+  },
+  "model": {
+    "manifest": "models/f2-safe.json",
+    "archive_included": false,
+    "policy_pth_included": false,
+    "generated_actor_header_included": false,
+    "archive_sha256": "239ebd00a31ea67865ec47167cb6d208efa431351b0fdcd8026adb168be5c19f",
+    "policy_pth_sha256": "56efd92de1473af9fbc6c8b390a5c4837c8ea396aa04368a1481d3d47f8f1f53",
+    "actor_sha256": "5632880d34a0dbf19f648a7e094f53b9c1c422773be478f5f2b457b8e0117533"
+  },
+  "verification": {
+    "date": "2026-08-20",
+    "patch_replay_target_tree": "PASS",
+    "final_release_tree_build": "PASS",
+    "gazebo_flight_tested_source_commit": "e334fd9a73ed1e384bf0dc78738a68cdb822a018",
+    "post_flight_release_commit": "c082128344a949db31d2127dbdd2ac23af3e7906",
+    "post_flight_delta": "documentation, attribution, model-free packaging, and missing-weight build diagnostic; flight-control implementation unchanged",
+    "actor_parity_10000_vectors": "PASS",
+    "actor_parity_max_abs_error": 0.00000840425491,
+    "px4_sitl_neural_build": "PASS",
+    "px4_sitl_raptor_regression_build": "PASS",
+    "gazebo_x500_takeover_at_flight_tested_commit": "PASS",
+    "teacher30_active_seconds": 58.572,
+    "vehicle_status_failsafe_true_samples": 0,
+    "ulog_sha256": "705d643d87b5f8de6cecde03e63ae73671d641ed7ed035b4f451431461b9a7b3",
+    "not_run": [
+      "roll-flight-acceptance",
+      "collective-flight-acceptance",
+      "yaw-flight-acceptance",
+      "full-fault-injection",
+      "HITL",
+      "real-hardware",
+      "Sim2Real"
+    ],
+    "evidence": "evidence/SMOKE_EVIDENCE.md"
+  }
+}
